@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Abarrotes La Esquina</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --muted:#9fb0ff;
+      --text:#e9edff;
+      --accent:#6ee7ff;
+      --accent2:#a78bfa;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(110,231,255,.18), transparent 55%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(167,139,250,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.55);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      max-width:var(--max); margin:0 auto; padding:14px 22px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid; place-items:center; color:#08102a; font-weight:900;
+      box-shadow: var(--shadow);
+    }
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+    .pill{
+      padding:8px 12px; border:1px solid var(--border); border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .pill:hover{border-color: rgba(255,255,255,.22)}
+    .hero{padding:44px 0 18px;}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr} }
+    .card{
+      background: rgba(17,26,51,.75);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card{padding:26px}
+    .kicker{color:var(--muted); font-weight:700; letter-spacing:.3px}
+    h1{margin:10px 0 10px; font-size: clamp(28px, 4vw, 42px); line-height:1.05}
+    .sub{color: rgba(233,237,255,.85); line-height:1.55; margin:0 0 18px}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .btn{
+      padding:12px 14px; border-radius:14px; border:1px solid var(--border);
+      background: rgba(255,255,255,.06); cursor:pointer; font-weight:700;
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(110,231,255,.22), rgba(167,139,250,.22));
+      border-color: rgba(255,255,255,.18);
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .mini{padding:16px 18px; display:grid; gap:12px;}
+    .mini-row{display:flex; gap:12px; align-items:flex-start}
+    .dot{
+      width:34px; height:34px; border-radius:12px;
+      display:grid; place-items:center; font-weight:900;
+      background: rgba(255,255,255,.06); border:1px solid var(--border);
+    }
+    .section{padding:18px 0}
+    .section h2{margin:0 0 10px; font-size:22px}
+    .muted{color: rgba(233,237,255,.78); line-height:1.55}
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:14px;}
+    .col-4{grid-column: span 4}
+    .col-6{grid-column: span 6}
+    .col-8{grid-column: span 8}
+    .col-12{grid-column: span 12}
+    @media (max-width: 900px){
+      .col-4,.col-6,.col-8{grid-column: span 12}
+    }
+    .pad{padding:16px}
+    .toolbar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      margin: 8px 0 12px;
+    }
+    .search{
+      display:flex; align-items:center; gap:10px;
+      border:1px solid var(--border); background: rgba(255,255,255,.04);
+      padding:10px 12px; border-radius:14px; width:min(520px, 100%);
+    }
+    .search input{
+      width:100%; border:0; outline:0; background:transparent; color:var(--text);
+      font-size:14px;
+    }
+    select{
+      border:1px solid var(--border); background: rgba(255,255,255,.04);
+      color:var(--text); padding:10px 12px; border-radius:14px; outline:0;
+    }
+    .products{display:grid; grid-template-columns: repeat(12, 1fr); gap:14px;}
+    .product{grid-column: span 4; padding:14px; display:grid; gap:10px;}
+    @media (max-width: 900px){ .product{grid-column: span 12} }
+    .thumb{
+      height:120px; border-radius:16px;
+      border:1px solid var(--border);
+      background:
+        radial-gradient(120px 60px at 20% 20%, rgba(110,231,255,.25), transparent 60%),
+        radial-gradient(120px 60px at 80% 30%, rgba(167,139,250,.25), transparent 60%),
+        rgba(255,255,255,.04);
+    }
+    .pname{font-weight:800}
+    .price{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .tag{
+      font-size:12px; padding:6px 10px; border-radius:999px;
+      border:1px solid var(--border); background: rgba(255,255,255,.04);
+      color: rgba(233,237,255,.9);
+    }
+    .stock{font-size:12px; color: rgba(233,237,255,.75)}
+    .line{height:1px; background: var(--border); margin:10px 0}
+    .cart{position: sticky; top:78px; padding:16px;}
+    .cart h3{margin:0 0 10px}
+    .cart-list{display:grid; gap:10px; margin-top:10px}
+    .cart-item{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 12px; border:1px solid var(--border); border-radius:14px;
+      background: rgba(255,255,255,.04);
+    }
+    .cart-item small{color: rgba(233,237,255,.7)}
+    .qty{display:inline-flex; gap:8px; align-items:center;}
+    .qty button{
+      width:30px; height:30px; border-radius:10px;
+      border:1px solid var(--border); background: rgba(255,255,255,.05);
+      color:var(--text); cursor:pointer; font-weight:900;
+    }
+    .totals{display:grid; gap:8px; margin-top:12px}
+    .row{display:flex; justify-content:space-between; gap:10px; color: rgba(233,237,255,.85);}
+    .row strong{color:var(--text)}
+    footer{border-top:1px solid var(--border); margin-top:22px; background: rgba(11,16,32,.55);}
+    .foot{
+      max-width:var(--max); margin:0 auto; padding:18px 22px;
+      display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap;
+      color: rgba(233,237,255,.75);
+    }
+    .note{font-size:12px; color: rgba(233,237,255,.7);}
+    textarea{font-family:inherit}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">AE</div>
+        <div>
+          <div>Ventas Tanis</div>
+          <div class="note">Tu tiendita de confianza</div>
+        </div>
+      </div>
+      <nav class="navlinks">
+        <a class="pill" href="#productos">Productos</a>
+        <a class="pill" href="#ofertas">Ofertas</a>
+        <a class="pill" href="#ubicacion">Ubicación</a>
+        <a class="pill" href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card hero-card">
+          <div class="kicker">• Abarrotes • Buen precio</div>
+          <h1>Todo lo que necesitas para tu casa, en un solo lugar.</h1>
+          <p class="sub">
+            Productos básicos, snacks, bebidas, limpieza y más. Arma tu carrito y calcula tu total al instante.
+          </p>
+
+          <div class="cta">
+            <a class="btn primary" href="#productos">🛒 Ver productos</a>
+            <a class="btn" href="#contacto">📞 Pedir por WhatsApp</a>
+          </div>
+
+          <div class="line"></div>
+          <div class="note">Horario sugerido: Lun–Dom 8:00–21:00 • Entrega a domicilio (opcional)</div>
+        </div>
+
+        <div class="card mini">
+          <div class="mini-row">
+            <div class="dot">💳</div>
+            <div>
+              <strong>Pago fácil</strong>
+              <div class="note">Efectivo / transferencia  (según tu negocio).</div>
+            </div>
+          </div>
+          <div class="mini-row">
+            <div class="dot">🚚</div>
+            <div>
+              <strong>Pedido rápido</strong>
+              <div class="note">Lista de compra + total automático.</div>
+            </div>
+          </div>
+          <div class="mini-row">
+            <div class="dot">⭐</div>
+            <div>
+              <strong>Ofertas</strong>
+              <div class="note">Promos semanales en básicos.</div>
+            </div>
+          </div>
+          <div class="mini-row">
+            <div class="dot">📍</div>
+            <div>
+              <strong>Cerca de ti</strong>
+              <div class="note">Agrega aquí tu colonia y referencias.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="section">
+      <div class="toolbar">
+        <div>
+          <h2>Catálogo</h2>
+          <div class="muted">Busca, filtra y agrega al carrito.</div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <div class="search" title="Buscar producto">
+            🔎 <input id="searchInput" type="text" placeholder="Ej. leche, arroz, jabón..." />
+          </div>
+          <select id="categorySelect" title="Filtrar por categoría">
+            <option value="all">Todas</option>
+            <option value="basicos">Básicos</option>
+            <option value="snacks">Snacks</option>
+            <option value="bebidas">Bebidas</option>
+            <option value="limpieza">Limpieza</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="col-8">
+          <div class="products" id="products"></div>
+        </div>
+
+        <div class="col-4">
+          <div class="card cart">
+            <h3>🧾 Carrito</h3>
+            <div class="note">Agrega productos para calcular tu total.</div>
+            <div class="cart-list" id="cartList"></div>
+
+            <div class="totals">
+              <div class="row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+              <div class="row"><span>Envío</span><strong id="shipping">$0.00</strong></div>
+              <div class="row"><span>Total</span><strong id="total">$0.00</strong></div>
+            </div>
+
+            <div class="line"></div>
+            <button class="btn primary" style="width:100%" id="checkoutBtn">✅ Generar pedido</button>
+            <button class="btn" style="width:100%" id="clearBtn">🗑️ Vaciar carrito</button>
+
+            <p class="note" style="margin-top:10px">
+              *Este sitio es demo. Puedes conectar el botón a WhatsApp o a un formulario.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ofertas" class="section">
+      <div class="grid">
+        <div class="col-12 card pad">
+          <h2>🔥 Ofertas de la semana</h2>
+          <p class="muted">Edita estas promociones como quieras.</p>
+          <div class="grid">
+            <div class="col-4 card pad">
+              <div class="tag">2x1</div>
+              <div style="height:8px"></div>
+              <strong>Botanas seleccionadas</strong>
+              <div class="note">Válido hasta agotar existencias.</div>
+            </div>
+            <div class="col-4 card pad">
+              <div class="tag">-10%</div>
+              <div style="height:8px"></div>
+              <strong>Básicos</strong>
+              <div class="note">Arroz, frijol, aceite (según stock).</div>
+            </div>
+            <div class="col-4 card pad">
+              <div class="tag">Envío</div>
+              <div style="height:8px"></div>
+              <strong>Envío local</strong>
+              <div class="note">Gratis a partir de $500 (ajustable).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="section">
+      <div class="grid">
+        <div class="col-12 card pad">
+          <h2>📍 Ubicación</h2>
+          <p class="muted">
+           Cerca del kinder Itzaccihuatl
+          </p>
+          <div class="note">Calle Canoas Col. El Paraiso #91</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="grid">
+        <div class="col-6 card pad">
+          <h2>📞 Contacto</h2>
+          <p class="muted">Agrega tus datos reales:</p>
+          <ul class="muted">
+            <li>Tel: <strong>+52 777 424 1728</strong></li>
+            <li>Correo: <strong>chinozagalnicolegeraldine@gmail.com</strong></li>
+          </ul>
+          <p class="note">Tip: el botón “Generar pedido” puede mandar el resumen a WhatsApp.</p>
+        </div>
+
+        <div class="col-6 card pad">
+          <h2>✍️ Pedido rápido</h2>
+          <p class="muted">Este mensaje se genera solo con tu carrito.</p>
+          <textarea id="orderText" rows="9" style="
+            width:100%; resize:vertical; padding:12px; border-radius:14px;
+            border:1px solid var(--border); background: rgba(255,255,255,.04);
+            color:var(--text); outline:none;"></textarea>
+          <div style="height:10px"></div>
+          <button class="btn" id="copyBtn">📋 Copiar mensaje</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>© <span id="year"></span> Abarrotes La Esquina</div>
+      <div class="note">Hecho con HTML + CSS + JS (sin frameworks)</div>
+    </div>
+  </footer>
+
+  <script>
+    const productsData = [
+      { id:"p1", name:"Leche 1L", category:"basicos", price: 28.00, stock: 24, badge:"Básico" },
+      { id:"p2", name:"Arroz 1kg", category:"basicos", price: 32.50, stock: 18, badge:"Básico" },
+      { id:"p3", name:"Frijol 1kg", category:"basicos", price: 39.00, stock: 15, badge:"Básico" },
+      { id:"p4", name:"Aceite 900ml", category:"basicos", price: 52.00, stock: 10, badge:"Básico" },
+      { id:"p5", name:"Atún lata", category:"basicos", price: 19.00, stock: 30, badge:"Proteína" },
+      { id:"p6", name:"Pan de caja", category:"basicos", price: 44.00, stock: 12, badge:"Pan" },
+
+      { id:"p7", name:"Papas 45g", category:"snacks", price: 18.00, stock: 40, badge:"Snack" },
+      { id:"p8", name:"Galletas", category:"snacks", price: 22.00, stock: 28, badge:"Snack" },
+      { id:"p9", name:"Chocolate barra", category:"snacks", price: 16.50, stock: 33, badge:"Dulce" },
+
+      { id:"p10", name:"Refresco 600ml", category:"bebidas", price: 19.00, stock: 50, badge:"Frío" },
+      { id:"p11", name:"Agua 1.5L", category:"bebidas", price: 15.00, stock: 60, badge:"Bebida" },
+      { id:"p12", name:"Jugo 1L", category:"bebidas", price: 28.00, stock: 20, badge:"Bebida" },
+
+      { id:"p13", name:"Jabón en polvo 500g", category:"limpieza", price: 36.00, stock: 14, badge:"Limpieza" },
+      { id:"p14", name:"Cloro 1L", category:"limpieza", price: 20.00, stock: 25, badge:"Limpieza" },
+      { id:"p15", name:"Papel higiénico (4)", category:"limpieza", price: 34.00, stock: 16, badge:"Hogar" },
+    ];
+
+    const productsEl = document.getElementById("products");
+    const cartListEl = document.getElementById("cartList");
+    const subtotalEl = document.getElementById("subtotal");
+    const shippingEl = document.getElementById("shipping");
+    const totalEl = document.getElementById("total");
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const orderText = document.getElementById("orderText");
+
+    const cart = new Map(); // id -> qty
+
+    function money(n){
+      return n.toLocaleString("es-MX", { style:"currency", currency:"MXN" });
+    }
+
+    function currentFilters(){
+      const q = (searchInput.value || "").toLowerCase().trim();
+      const cat = categorySelect.value;
+      return { q, cat };
+    }
+
+    function filteredProducts(){
+      const { q, cat } = currentFilters();
+      return productsData.filter(p => {
+        const okText = !q || p.name.toLowerCase().includes(q);
+        const okCat  = (cat === "all") || (p.category === cat);
+        return okText && okCat;
+      });
+    }
+
+    function renderProducts(){
+      const list = filteredProducts();
+      productsEl.innerHTML = "";
+
+      if(list.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "card pad col-12";
+        empty.innerHTML = "<strong>No hay resultados</strong><div class='note'>Intenta otra búsqueda o categoría.</div>";
+        productsEl.appendChild(empty);
+        return;
+      }
+
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card product";
+        card.innerHTML = `
+          <div class="thumb" aria-hidden="true"></div>
+          <div class="pname">${p.name}</div>
+          <div class="price">
+            <strong>${money(p.price)}</strong>
+            <span class="tag">${p.badge}</span>
+          </div>
+          <div class="stock">Stock: ${p.stock}</div>
+          <button class="btn primary" data-add="${p.id}">➕ Agregar</button>
+        `;
+        productsEl.appendChild(card);
+      });
+
+      productsEl.querySelectorAll("[data-add]").forEach(btn => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.add));
+      });
+    }
+
+    function addToCart(id){
+      const p = productsData.find(x => x.id === id);
+      if(!p) return;
+      const current = cart.get(id) || 0;
+      if(current + 1 > p.stock){
+        alert("No hay suficiente stock para agregar más.");
+        return;
+      }
+      cart.set(id, current + 1);
+      renderCart();
+    }
+
+    function changeQty(id, delta){
+      const p = productsData.find(x => x.id === id);
+      const current = cart.get(id) || 0;
+      const next = current + delta;
+
+      if(next <= 0){
+        cart.delete(id);
+      }else{
+        if(next > p.stock){
+          alert("No hay suficiente stock.");
+          return;
+        }
+        cart.set(id, next);
+      }
+      renderCart();
+    }
+
+    function calcTotals(){
+      let subtotal = 0;
+      for(const [id, qty] of cart.entries()){
+        const p = productsData.find(x => x.id === id);
+        subtotal += (p.price * qty);
+      }
+      const shipping = subtotal >= 250 || subtotal === 0 ? 0 : 35; // ajustable
+      const total = subtotal + shipping;
+      return { subtotal, shipping, total };
+    }
+
+    function buildOrderMessage(){
+      if(cart.size === 0) return "Hola 👋 Quiero hacer un pedido (carrito vacío por ahora).";
+
+      let lines = [];
+      lines.push("Hola 👋 Quiero hacer el siguiente pedido:");
+      lines.push("");
+      for(const [id, qty] of cart.entries()){
+        const p = productsData.find(x => x.id === id);
+        lines.push(`• ${p.name} x${qty} = ${money(p.price * qty)}`);
+      }
+      const t = calcTotals();
+      lines.push("");
+      lines.push(`Subtotal: ${money(t.subtotal)}`);
+      lines.push(`Envío: ${money(t.shipping)}`);
+      lines.push(`Total: ${money(t.total)}`);
+      lines.push("");
+      lines.push("¿Me confirmas disponibilidad y tiempo de entrega? 🙏");
+      return lines.join("\n");
+    }
+
+    function renderCart(){
+      cartListEl.innerHTML = "";
+
+      if(cart.size === 0){
+        cartListEl.innerHTML = `<div class="note">Tu carrito está vacío.</div>`;
+      }else{
+        for(const [id, qty] of cart.entries()){
+          const p = productsData.find(x => x.id === id);
+          const item = document.createElement("div");
+          item.className = "cart-item";
+          item.innerHTML = `
+            <div>
+              <div><strong>${p.name}</strong></div>
+              <small>${money(p.price)} c/u</small>
+            </div>
+            <div class="qty">
+              <button aria-label="menos" data-q="-1" data-id="${id}">−</button>
+              <strong>${qty}</strong>
+              <button aria-label="más" data-q="1" data-id="${id}">+</button>
+            </div>
+          `;
+          cartListEl.appendChild(item);
+        }
+
+        cartListEl.querySelectorAll("button[data-q]").forEach(b => {
+          b.addEventListener("click", () => changeQty(b.dataset.id, Number(b.dataset.q)));
+        });
+      }
+
+      const t = calcTotals();
+      subtotalEl.textContent = money(t.subtotal);
+      shippingEl.textContent = money(t.shipping);
+      totalEl.textContent = money(t.total);
+
+      orderText.value = buildOrderMessage();
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const msg = buildOrderMessage();
+      orderText.value = msg;
+
+      // Para enviar directo a WhatsApp, descomenta y pon tu número:
+      const phone = "+52 777 424 1728";
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      alert("Pedido generado. Puedes copiar el mensaje y enviarlo por WhatsApp.");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      cart.clear();
+      renderCart();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(orderText.value);
+        alert("Mensaje copiado ✅");
+      }catch(e){
+        alert("No se pudo copiar. Copia manualmente el texto.");
+      }
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+    categorySelect.addEventListener("change", renderProducts);
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
